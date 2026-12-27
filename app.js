@@ -1156,8 +1156,6 @@ function setupEventListeners() {
     });
   }
 
-  let lastBackPressTime = 0;
-
   // Android & Hardware Back Button Navigation Handler
   window.addEventListener('popstate', (e) => {
     if (!state.isLoggedIn) return;
@@ -1178,18 +1176,8 @@ function setupEventListeners() {
       return;
     }
 
-    // 2. Intercept Back when at Main Menu (tab-menu)
+    // 2. Allow direct exit/back when at Main Menu (tab-menu)
     if (state.activeTab === 'tab-menu') {
-      const now = Date.now();
-      if (now - lastBackPressTime < 2000) {
-        // Press twice within 2 seconds: Allow exit / back out
-        return;
-      }
-
-      // First press back: push state back & show exit warning toast
-      lastBackPressTime = now;
-      try { history.pushState({ tab: 'tab-menu' }, '', '#tab-menu'); } catch (err) {}
-      showToast('Tekan sekali lagi untuk keluar', 'warning');
       return;
     }
 
